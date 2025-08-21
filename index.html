@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Commandments of Polygamy</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #d35400;
+            margin-bottom: 30px;
+        }
+        
+        .commandments-list {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+        
+        .commandment-item {
+            background-color: #e67e22;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-align: left;
+        }
+        
+        .commandment-item:hover {
+            background-color: #d35400;
+        }
+        
+        .summary-section {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .summary-section:hover {
+            background-color: #2980b9;
+        }
+        
+        .status-message {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>10 Commandments of Polygamy & Moving On</h1>
+        
+        <div class="commandments-list">
+            <div class="commandment-item" data-text="After total thyroidectomy, leave your ex-monogamy and ex-bigamy behind.">1. After total thyroidectomy, leave your ex-monogamy and ex-bigamy behind.</div>
+            <div class="commandment-item" data-text="Will they come back? Let's not move on there, we're into polygamy now.">2. Will they come back? Let's not move on there, we're into polygamy now.</div>
+            <div class="commandment-item" data-text="There are many fish in the sea so if ex regrets, let's forget them.">3. There are many fish in the sea so if ex regrets, let's forget them.</div>
+            <div class="commandment-item" data-text="They're stupid, we're happy with the new ones.">4. They're stupid, we're happy with the new ones.</div>
+            <div class="commandment-item" data-text="New year, new ex, brain problem.">5. New year, new ex, brain problem.</div>
+            <div class="commandment-item" data-text="The heart can't move on when we get lonely, we turn our back on ex.">6. The heart can't move on when we get lonely, we turn our back on ex.</div>
+            <div class="commandment-item" data-text="What if we can't move on when they break up? Leave ex alone, find someone else.">7. What if we can't move on when they break up? Leave ex alone, find someone else.</div>
+            <div class="commandment-item" data-text="If ex keeps nagging, just repeat the breakup. They're stupid.">8. If ex keeps nagging, just repeat the breakup. They're stupid.</div>
+            <div class="commandment-item" data-text="I love third party rebound polygamy so I don't love ex-monogamy and ex-bigamy.">9. I love third party rebound polygamy so I don't love ex-monogamy and ex-bigamy.</div>
+            <div class="commandment-item" data-text="Because past is past.">10. Because past is past.</div>
+        </div>
+        
+        <div class="summary-section" data-text="After total thyroidectomy, leave ex-monogamy and ex-bigamy behind. Will they come back? Let's not move on there, we're into polygamy now. There are many fish in the sea so if ex regrets, let's forget them. They're stupid, we're happy with the new ones. New year, new ex, brain problem. The heart can't move on when we get lonely, we turn our back on ex. What if we can't move on when they break up? Leave ex alone, find someone else. If ex keeps nagging, just repeat the breakup. They're stupid, I love third party rebound polygamy so I don't love ex-monogamy and ex-bigamy because past is past.">
+            Read Full Summary
+        </div>
+        
+        <div class="status-message" id="statusMessage"></div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        
+        // Get all clickable elements
+        const commandments = document.querySelectorAll('.commandment-item');
+        const summary = document.querySelector('.summary-section');
+        const statusMessage = document.getElementById('statusMessage');
+        
+        // Add click event listeners
+        commandments.forEach(item => {
+            item.addEventListener('click', () => speakText(item.dataset.text));
+        });
+        
+        summary.addEventListener('click', () => speakText(summary.dataset.text));
+        
+        function speakText(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Create speech utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Configure voice (optional - uses default system voice)
+            utterance.lang = 'tl-PH'; // Tagalog language setting
+            
+            // Show status
+            showStatus("Speaking...");
+            
+            // Speak the text
+            synth.speak(utterance);
+            
+            // Hide status when done speaking
+            utterance.onend = () => {
+                setTimeout(() => hideStatus(), 1000);
+            };
+        }
+        
+        function showStatus(message) {
+            statusMessage.textContent = message;
+            statusMessage.style.display = 'block';
+        }
+        
+        function hideStatus() {
+            statusMessage.style.display = 'none';
+        }
+        
+        // Handle browser compatibility
+        if (!synth) {
+            alert('Sorry, your browser does not support text-to-speech.');
+        }
+    </script>
+</body>
+</html>
